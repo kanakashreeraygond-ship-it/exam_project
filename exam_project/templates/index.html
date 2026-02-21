@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - ExamPrep</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background blobs for depth */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99,102,241,0.35) 0%, transparent 70%);
+            top: -200px;
+            right: -150px;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(79,70,229,0.25) 0%, transparent 70%);
+            bottom: -200px;
+            left: -150px;
+            z-index: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            background: linear-gradient(180deg, #4f46e5, #4338ca);
+            color: white;
+            padding-top: 40px;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .sidebar.collapsed {
+            width: 85px;
+        }
+
+        .sidebar h4 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 16px 30px;
+            color: white;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .sidebar.collapsed span {
+            display: none;
+        }
+
+        .sidebar a i {
+            margin-right: 14px;
+            font-style: normal;
+        }
+
+        /* Main */
+        .main-content {
+            margin-left: 260px;
+            padding: 50px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .main-content.expanded {
+            margin-left: 85px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .toggle-btn {
+            font-size: 22px;
+            cursor: pointer;
+            margin-right: 20px;
+        }
+
+        /* Glass Welcome Banner */
+        .welcome-card {
+            backdrop-filter: blur(15px);
+            background: rgba(255,255,255,0.7);
+            border-radius: 30px;
+            padding: 45px;
+            box-shadow:
+                0 25px 60px rgba(79,70,229,0.25),
+                inset 0 1px 0 rgba(255,255,255,0.6);
+            margin-bottom: 50px;
+        }
+
+        .welcome-card h3 {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .welcome-card p {
+            color: #475569;
+        }
+
+        /* Floating Stats */
+        .stat-card {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow:
+                0 20px 40px rgba(0,0,0,0.08),
+                0 5px 15px rgba(79,70,229,0.1);
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-12px);
+            box-shadow:
+                0 35px 60px rgba(0,0,0,0.12),
+                0 8px 25px rgba(79,70,229,0.2);
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+        /* Action Card */
+        .action-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            margin-top: 50px;
+            box-shadow:
+                0 25px 60px rgba(0,0,0,0.08);
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 40px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar" id="sidebar">
+    <h4>🚀 ExamPrep</h4>
+    <a href="#"><i>🏠</i> <span>Dashboard</span></a>
+    <a href="/start-test"><i>📝</i> <span>Start Test</span></a>
+    <a href="#"><i>📊</i> <span>Performance</span></a>
+    <a href="#"><i>👤</i> <span>Profile</span></a>
+    <a href="/"><i>🔓</i> <span>Logout</span></a>
+</div>
+
+<div class="main-content" id="mainContent">
+
+    <div class="header">
+        <div>
+            <span class="toggle-btn" id="toggleBtn">☰</span>
+            <strong>Dashboard</strong>
+        </div>
+        <div>Hello, Student 👋</div>
+    </div>
+
+    <div class="welcome-card">
+        <h3>Welcome Back!</h3>
+        <p>Ready to practice? Let’s start a new mock test and boost your knowledge.</p>
+        <a href="/start-test" class="btn btn-primary mt-3">Start Test</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3"><div class="stat-card"><div class="stat-number">3</div>Subjects</div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="stat-number">8</div>Topics</div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="stat-number">120</div>Questions</div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="stat-number">0</div>Tests Taken</div></div>
+    </div>
+
+    <div class="action-card">
+        <h5>Quick Actions</h5>
+        <p class="text-muted">Start a new mock test or review your progress.</p>
+        <a href="/start-test" class="btn btn-primary">New Mock Test</a>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+    const toggleBtn = document.getElementById("toggleBtn");
+
+    toggleBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("collapsed");
+        mainContent.classList.toggle("expanded");
+    });
+});
+</script>
+
+</body>
+</html>
